@@ -131,7 +131,7 @@ function HeroSection() {
           </button>
         </div>
 
-        <div className="relative z-10 flex-grow flex flex-col justify-center items-center px-4 w-full max-w-7xl mx-auto py-12">
+        <div className="relative z-10 flex-grow flex flex-col justify-center items-center px-3 xl:px-4 w-full max-w-[92rem] mx-auto py-12">
           <div className="animate-fade-in-up flex flex-col items-center w-full">
 
             {/* --- MAIN LOGO (Top) --- */}
