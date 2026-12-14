@@ -118,7 +118,7 @@ function HeroSection() {
         ))}
 
         {/* Mobile Menu Button */}
-        <div className="md:hidden z-50 absolute right-4 top-4">
+        <div className="lg:hidden z-50 absolute right-4 top-4">
           <button
             onClick={toggleMenu} // Fixed: Uses the function now
             className="inline-flex items-center justify-center p-2 bg-white rounded-lg text-slate-900 shadow-lg hover:bg-slate-100 transition-all"
@@ -175,32 +175,32 @@ function HeroSection() {
             </div>
 
             {/* --- NAVIGATION BAR --- */}
-            <nav className="relative z-40 mt-10 w-full max-w-6xl hidden md:block overflow-visible">
-              <div className="glass-panel rounded-full px-2 py-2 mx-auto shadow-2xl overflow-visible">
-                <div className="flex flex-wrap items-center justify-center gap-1 text-sm font-bold overflow-visible">
+            <nav className="relative z-40 mt-10 w-full max-w-[90rem] hidden lg:block overflow-visible">
+              <div className="glass-panel rounded-full px-1.5 xl:px-2 py-1.5 mx-auto shadow-2xl overflow-visible">
+                <div className="flex flex-nowrap items-center justify-center gap-0 xl:gap-0.5 text-xs xl:text-sm font-bold overflow-visible">
                   {mainNavItemsBeforeSchedule.map((item) => (
                     <Link
                       key={item.name}
                       to={item.path}
-                      className="px-3 lg:px-4 py-3 rounded-full nav-item whitespace-nowrap"
+                      className="px-2 xl:px-3 py-2.5 rounded-full nav-item whitespace-nowrap shrink-0"
                     >
                       {item.name}
                     </Link>
                   ))}
                   <div
-                    className="relative"
+                    className="relative shrink-0"
                     onMouseEnter={() => setIsScheduleOpen(true)}
                     onMouseLeave={() => setIsScheduleOpen(false)}
                   >
                     <button
                       type="button"
-                      className="px-3 lg:px-4 py-3 rounded-full nav-item inline-flex items-center gap-1 whitespace-nowrap"
+                      className="px-2 xl:px-3 py-2.5 rounded-full nav-item inline-flex items-center gap-1 whitespace-nowrap"
                       aria-haspopup="true"
                       aria-expanded={isScheduleOpen}
                       onClick={() => setIsScheduleOpen(!isScheduleOpen)}
                     >
                       Program Schedule
-                      <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${isScheduleOpen ? "rotate-180" : ""}`} />
+                      <ChevronDown className={`h-3.5 w-3.5 xl:h-4 xl:w-4 transition-transform duration-300 ${isScheduleOpen ? "rotate-180" : ""}`} />
                     </button>
                     <div className={`absolute left-0 top-full pt-2 w-56 transform transition-all duration-200 origin-top-left ${isScheduleOpen ? "opacity-100 scale-100 visible pointer-events-auto" : "opacity-0 scale-95 invisible pointer-events-none"}`}>
                       <div className="rounded-xl shadow-2xl bg-white border border-slate-200 py-2">
@@ -220,24 +220,24 @@ function HeroSection() {
                     <Link
                       key={item.name}
                       to={item.path}
-                      className="px-3 lg:px-4 py-3 rounded-full nav-item whitespace-nowrap"
+                      className="px-2 xl:px-3 py-2.5 rounded-full nav-item whitespace-nowrap shrink-0"
                     >
                       {item.name}
                     </Link>
                   ))}
                   <div
-                    className="relative"
+                    className="relative shrink-0"
                     onMouseEnter={() => setIsSubmissionOpen(true)}
                     onMouseLeave={() => setIsSubmissionOpen(false)}
                   >
                     <button
-                      className="px-3 lg:px-4 py-3 rounded-full nav-item inline-flex items-center gap-1 whitespace-nowrap"
+                      className="px-2 xl:px-3 py-2.5 rounded-full nav-item inline-flex items-center gap-1 whitespace-nowrap"
                       aria-haspopup="true"
                       aria-expanded={isSubmissionOpen}
                       onClick={() => setIsSubmissionOpen(!isSubmissionOpen)}
                     >
                       Paper Submission
-                      <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${isSubmissionOpen ? "rotate-180" : ""}`} />
+                      <ChevronDown className={`h-3.5 w-3.5 xl:h-4 xl:w-4 transition-transform duration-300 ${isSubmissionOpen ? "rotate-180" : ""}`} />
                     </button>
                     <div className={`absolute left-0 top-full pt-2 w-64 transform transition-all duration-200 origin-top-left ${isSubmissionOpen ? "opacity-100 scale-100 visible pointer-events-auto" : "opacity-0 scale-95 invisible pointer-events-none"}`}>
                       <div className="rounded-xl shadow-2xl bg-white border border-slate-200 py-2">
@@ -257,19 +257,19 @@ function HeroSection() {
                     <Link
                       key={item.name}
                       to={item.path}
-                      className="px-3 lg:px-4 py-3 rounded-full nav-item whitespace-nowrap"
+                      className="px-2 xl:px-3 py-2.5 rounded-full nav-item whitespace-nowrap shrink-0"
                     >
                       {item.name}
                     </Link>
                   ))}
                   <div
-                    className="relative"
+                    className="relative shrink-0"
                     onMouseEnter={() => setIsCommitteeOpen(true)}
                     onMouseLeave={() => setIsCommitteeOpen(false)}
                   >
-                    <button className="px-3 lg:px-4 py-3 rounded-full nav-item inline-flex items-center gap-1 whitespace-nowrap">
+                    <button className="px-2 xl:px-3 py-2.5 rounded-full nav-item inline-flex items-center gap-1 whitespace-nowrap">
                       Committee
-                      <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${isCommitteeOpen ? "rotate-180" : ""}`} />
+                      <ChevronDown className={`h-3.5 w-3.5 xl:h-4 xl:w-4 transition-transform duration-300 ${isCommitteeOpen ? "rotate-180" : ""}`} />
                     </button>
                     <div className={`absolute left-0 top-full pt-2 w-72 transform transition-all duration-200 origin-top-left ${isCommitteeOpen ? "opacity-100 scale-100 visible pointer-events-auto" : "opacity-0 scale-95 invisible pointer-events-none"}`}>
                       <div className="rounded-xl shadow-2xl bg-white border border-slate-200 py-2">
@@ -326,7 +326,7 @@ function HeroSection() {
 
         {/* Mobile Sidebar */}
         <div
-          className={`fixed inset-y-0 right-0 w-[80%] max-w-sm bg-white shadow-2xl z-50 transform transition-transform duration-300 ease-in-out md:hidden ${isMenuOpen ? "translate-x-0" : "translate-x-full"
+          className={`fixed inset-y-0 right-0 w-[80%] max-w-sm bg-white shadow-2xl z-50 transform transition-transform duration-300 ease-in-out lg:hidden ${isMenuOpen ? "translate-x-0" : "translate-x-full"
             }`}
         >
           <div className="flex flex-col h-full overflow-y-auto">
@@ -463,7 +463,7 @@ function HeroSection() {
 
         {isMenuOpen && (
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 md:hidden transition-opacity"
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden transition-opacity"
             onClick={toggleMenu} // Fixed: Calling the defined function
           ></div>
         )}
