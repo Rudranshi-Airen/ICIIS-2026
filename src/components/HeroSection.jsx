@@ -11,8 +11,10 @@ function HeroSection() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isCommitteeOpen, setIsCommitteeOpen] = useState(false);
   const [isSubmissionOpen, setIsSubmissionOpen] = useState(false);
+  const [isScheduleOpen, setIsScheduleOpen] = useState(false);
   const [isMobileCommitteeOpen, setIsMobileCommitteeOpen] = useState(false);
   const [isMobileSubmissionOpen, setIsMobileSubmissionOpen] = useState(false);
+  const [isMobileScheduleOpen, setIsMobileScheduleOpen] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
 
   // --- FIX: Define the toggleMenu function here ---
@@ -20,10 +22,12 @@ function HeroSection() {
     setIsMenuOpen(!isMenuOpen);
   };
 
-  const mainNavItemsBeforeSubmission = [
+  const mainNavItemsBeforeSchedule = [
     { name: "Home", path: "/" },
     { name: "Registration", path: "/registration" },
-    { name: "Program Schedule", path: "/schedule" },
+  ];
+
+  const mainNavItemsBeforeSubmission = [
     { name: "Call for Papers", path: "/cfp" },
   ];
 
@@ -31,6 +35,11 @@ function HeroSection() {
     { name: "Keynote Speakers", path: "/keynote" },
     { name: "Accommodation", path: "/attende" },
     { name: "About", path: "/about" }
+  ];
+
+  const scheduleItems = [
+    { name: "Program Schedule", path: "/schedule" },
+    { name: "PPT Template", path: "/ppt-template" },
   ];
 
   const submissionItems = [
@@ -166,14 +175,52 @@ function HeroSection() {
             </div>
 
             {/* --- NAVIGATION BAR --- */}
-            <nav className="relative z-30 mt-10 w-full max-w-5xl hidden md:block">
-              <div className="glass-panel rounded-full px-2 py-2 mx-auto shadow-2xl">
-                <div className="flex items-center justify-between text-sm font-bold">
+            <nav className="relative z-40 mt-10 w-full max-w-6xl hidden md:block overflow-visible">
+              <div className="glass-panel rounded-full px-2 py-2 mx-auto shadow-2xl overflow-visible">
+                <div className="flex flex-wrap items-center justify-center gap-1 text-sm font-bold overflow-visible">
+                  {mainNavItemsBeforeSchedule.map((item) => (
+                    <Link
+                      key={item.name}
+                      to={item.path}
+                      className="px-3 lg:px-4 py-3 rounded-full nav-item whitespace-nowrap"
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+                  <div
+                    className="relative"
+                    onMouseEnter={() => setIsScheduleOpen(true)}
+                    onMouseLeave={() => setIsScheduleOpen(false)}
+                  >
+                    <button
+                      type="button"
+                      className="px-3 lg:px-4 py-3 rounded-full nav-item inline-flex items-center gap-1 whitespace-nowrap"
+                      aria-haspopup="true"
+                      aria-expanded={isScheduleOpen}
+                      onClick={() => setIsScheduleOpen(!isScheduleOpen)}
+                    >
+                      Program Schedule
+                      <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${isScheduleOpen ? "rotate-180" : ""}`} />
+                    </button>
+                    <div className={`absolute left-0 top-full pt-2 w-56 transform transition-all duration-200 origin-top-left ${isScheduleOpen ? "opacity-100 scale-100 visible pointer-events-auto" : "opacity-0 scale-95 invisible pointer-events-none"}`}>
+                      <div className="rounded-xl shadow-2xl bg-white border border-slate-200 py-2">
+                        {scheduleItems.map((item) => (
+                          <Link
+                            key={item.path}
+                            to={item.path}
+                            className="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-blue-700 transition-colors"
+                          >
+                            {item.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
                   {mainNavItemsBeforeSubmission.map((item) => (
                     <Link
                       key={item.name}
                       to={item.path}
-                      className="px-6 py-3 rounded-full nav-item"
+                      className="px-3 lg:px-4 py-3 rounded-full nav-item whitespace-nowrap"
                     >
                       {item.name}
                     </Link>
@@ -184,7 +231,7 @@ function HeroSection() {
                     onMouseLeave={() => setIsSubmissionOpen(false)}
                   >
                     <button
-                      className="px-6 py-3 rounded-full nav-item inline-flex items-center gap-1"
+                      className="px-3 lg:px-4 py-3 rounded-full nav-item inline-flex items-center gap-1 whitespace-nowrap"
                       aria-haspopup="true"
                       aria-expanded={isSubmissionOpen}
                       onClick={() => setIsSubmissionOpen(!isSubmissionOpen)}
@@ -192,8 +239,8 @@ function HeroSection() {
                       Paper Submission
                       <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${isSubmissionOpen ? "rotate-180" : ""}`} />
                     </button>
-                    <div className={`absolute left-0 z-50 mt-2 w-64 rounded-xl shadow-2xl bg-white border border-slate-200 transform transition-all duration-200 origin-top-left ${isSubmissionOpen ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-95 -translate-y-2 invisible"}`}>
-                      <div className="py-2">
+                    <div className={`absolute left-0 top-full pt-2 w-64 transform transition-all duration-200 origin-top-left ${isSubmissionOpen ? "opacity-100 scale-100 visible pointer-events-auto" : "opacity-0 scale-95 invisible pointer-events-none"}`}>
+                      <div className="rounded-xl shadow-2xl bg-white border border-slate-200 py-2">
                         {submissionItems.map((item) => (
                           <Link
                             key={item.path}
@@ -210,7 +257,7 @@ function HeroSection() {
                     <Link
                       key={item.name}
                       to={item.path}
-                      className="px-6 py-3 rounded-full nav-item"
+                      className="px-3 lg:px-4 py-3 rounded-full nav-item whitespace-nowrap"
                     >
                       {item.name}
                     </Link>
@@ -220,12 +267,12 @@ function HeroSection() {
                     onMouseEnter={() => setIsCommitteeOpen(true)}
                     onMouseLeave={() => setIsCommitteeOpen(false)}
                   >
-                    <button className="px-6 py-3 rounded-full nav-item inline-flex items-center gap-1">
+                    <button className="px-3 lg:px-4 py-3 rounded-full nav-item inline-flex items-center gap-1 whitespace-nowrap">
                       Committee
                       <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${isCommitteeOpen ? "rotate-180" : ""}`} />
                     </button>
-                    <div className={`absolute left-0 mt-2 w-72 rounded-xl shadow-2xl bg-white border border-slate-200 transform transition-all duration-200 origin-top-left ${isCommitteeOpen ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-95 -translate-y-2 invisible"}`}>
-                      <div className="py-2">
+                    <div className={`absolute left-0 top-full pt-2 w-72 transform transition-all duration-200 origin-top-left ${isCommitteeOpen ? "opacity-100 scale-100 visible pointer-events-auto" : "opacity-0 scale-95 invisible pointer-events-none"}`}>
+                      <div className="rounded-xl shadow-2xl bg-white border border-slate-200 py-2">
                         {committeeItems.map((item) => (
                           <Link
                             key={item.path}
@@ -243,7 +290,7 @@ function HeroSection() {
             </nav>
 
             {/* --- BOTTOM LOGOS (Original Colors) --- */}
-            <div className="mt-16 w-full flex justify-center">
+            <div className="relative z-0 mt-16 w-full flex justify-center">
               {/* White Container to ensure IEEE Blue logos are visible */}
               <div className="backdrop-blur-md rounded-xl px-8 py-4 shadow-lg">
                 <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16">
@@ -293,6 +340,46 @@ function HeroSection() {
             </div>
 
             <div className="px-4 py-6 space-y-2">
+              {mainNavItemsBeforeSchedule.map((item) => (
+                <Link
+                  key={item.name}
+                  to={item.path}
+                  onClick={() => setIsMenuOpen(false)}
+                  className="block px-4 py-3 text-slate-700 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors font-bold border-l-4 border-transparent hover:border-blue-600"
+                >
+                  {item.name}
+                </Link>
+              ))}
+
+              <div className="space-y-1">
+                <button
+                  onClick={() => setIsMobileScheduleOpen(!isMobileScheduleOpen)}
+                  className="w-full flex items-center justify-between px-4 py-3 text-slate-700 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors font-bold border-l-4 border-transparent hover:border-blue-600"
+                  aria-expanded={isMobileScheduleOpen}
+                  aria-haspopup="true"
+                >
+                  <span>Program Schedule</span>
+                  <ChevronDown className={`h-5 w-5 transition-transform duration-300 ${isMobileScheduleOpen ? "rotate-180 text-blue-700" : "text-slate-500"}`} />
+                </button>
+                <div className={`overflow-hidden transition-all duration-300 ease-in-out ${isMobileScheduleOpen ? "max-h-40 opacity-100" : "max-h-0 opacity-0"}`}>
+                  <div className="bg-slate-50 rounded-lg py-2 mx-1 border border-slate-200">
+                    {scheduleItems.map((item) => (
+                      <Link
+                        key={item.path}
+                        to={item.path}
+                        onClick={() => {
+                          setIsMobileScheduleOpen(false);
+                          setIsMenuOpen(false);
+                        }}
+                        className="block pl-5 pr-4 py-2.5 text-sm font-semibold border-l-2 ml-3 border-transparent text-slate-600 hover:text-blue-700 hover:border-blue-600 transition-colors"
+                      >
+                        {item.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
               {mainNavItemsBeforeSubmission.map((item) => (
                 <Link
                   key={item.name}

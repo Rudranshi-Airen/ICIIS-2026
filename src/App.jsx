@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom"
 import Home from "./pages/Home"
 import Registration from "./pages/Registration"
 import Schedule from "./pages/Schedule"
+import PPTTemplate from "./pages/PPTTemplate"
 import Submission from "./pages/Submission"
 import CFP from "./pages/CFP"
 import { Layout1 } from "./layouts"
@@ -22,6 +23,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/registration" element={<Registration />} />
         <Route path="/schedule" element={<Schedule />} />
+        <Route path="/ppt-template" element={<PPTTemplate />} />
         <Route path="/submission" element={<Submission />} />
         <Route path="/cfp" element={<CFP />} />
         <Route path="/committee" element={<Committee />} />
@@ -30,7 +32,7 @@ function App() {
         <Route path="/crs" element={<CRS />} />
         {/* <Route path="/speakers" element={<Speakers />} /> */}
         <Route path="/attende" element={<Attende/>}/>
-        <Route path="//oversight-committee" element={<Oversight/>}/>
+        <Route path="/oversight-committee" element={<Oversight/>}/>
         <Route path="/keynote" element={<Keynote/>}/>
       </Routes>
     </BrowserRouter>

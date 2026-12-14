@@ -6,19 +6,23 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isCommitteeDropdownOpen, setIsCommitteeDropdownOpen] = useState(false);
   const [isSubmissionDropdownOpen, setIsSubmissionDropdownOpen] = useState(false);
+  const [isScheduleDropdownOpen, setIsScheduleDropdownOpen] = useState(false);
 
   // Mobile state
   const [isMobileCommitteeOpen, setIsMobileCommitteeOpen] = useState(false);
   const [isMobileSubmissionOpen, setIsMobileSubmissionOpen] = useState(false);
+  const [isMobileScheduleOpen, setIsMobileScheduleOpen] = useState(false);
 
   const { pathname } = useLocation();
 
   const toggleMenu = () => setIsOpen(!isOpen);
 
-  const mainNavItemsBeforeSubmission = [
+  const mainNavItemsBeforeSchedule = [
     { name: "Home", path: "/" },
     { name: "Registration", path: "/registration" },
-    { name: "Program Schedule", path: "/schedule" },
+  ];
+
+  const mainNavItemsBeforeSubmission = [
     { name: "Call for Papers", path: "/cfp" },
   ];
 
@@ -26,6 +30,11 @@ const Navbar = () => {
     { name: "Keynote Speakers", path: "/keynote" },
     { name: "Accommodation", path: "/attende" },
     { name: "About", path: "/about" },
+  ];
+
+  const scheduleDropdownItems = [
+    { name: "Program Schedule", path: "/schedule" },
+    { name: "PPT Template", path: "/ppt-template" },
   ];
 
   const submissionDropdownItems = [
@@ -39,21 +48,14 @@ const Navbar = () => {
     { name: "Oversight Committee", path: "/oversight-committee" },
   ];
 
-  // const callsDropdownItems = [
-  //   { name: "Call for Papers", path: "/cfp" },
-  // ];
-
-  // const dropdownItems = [
-  //   { name: "About", path: "/about" },
-  //   { name: "Accommodation", path: "/attende" }
-  // ];
-
   useEffect(() => {
     setIsOpen(false);
     setIsMobileCommitteeOpen(false);
     setIsMobileSubmissionOpen(false);
+    setIsMobileScheduleOpen(false);
     setIsCommitteeDropdownOpen(false);
     setIsSubmissionDropdownOpen(false);
+    setIsScheduleDropdownOpen(false);
   }, [pathname]);
 
   // Desktop Link Styles
@@ -106,6 +108,43 @@ const Navbar = () => {
 
           {/* --- DESKTOP NAVIGATION (Hidden on Mobile) --- */}
           <div className="hidden lg:flex items-center space-x-1">
+            {mainNavItemsBeforeSchedule.map((item) => (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                className={navLinkClasses}
+              >
+                {item.name}
+              </NavLink>
+            ))}
+
+            <div
+              className="relative"
+              onMouseEnter={() => setIsScheduleDropdownOpen(true)}
+              onMouseLeave={() => setIsScheduleDropdownOpen(false)}
+            >
+              <button
+                type="button"
+                className={dropdownBtnClasses(isScheduleDropdownOpen)}
+                aria-haspopup="true"
+                aria-expanded={isScheduleDropdownOpen}
+                onClick={() => setIsScheduleDropdownOpen(!isScheduleDropdownOpen)}
+              >
+                Program Schedule
+                <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${isScheduleDropdownOpen ? 'rotate-180 text-blue-300' : ''}`} />
+              </button>
+
+              <div className={`absolute left-0 top-full z-[60] pt-2 w-56 transform transition-all duration-200 origin-top-left ${isScheduleDropdownOpen ? 'opacity-100 scale-100 visible pointer-events-auto' : 'opacity-0 scale-95 invisible pointer-events-none'}`}>
+                <div className="rounded-xl shadow-2xl bg-[#1e293b] border border-slate-700 ring-1 ring-black ring-opacity-50 py-2">
+                  {scheduleDropdownItems.map((item) => (
+                    <NavLink key={item.path} to={item.path} className={dropdownItemClasses}>
+                      {item.name}
+                    </NavLink>
+                  ))}
+                </div>
+              </div>
+            </div>
+
             {mainNavItemsBeforeSubmission.map((item) => (
               <NavLink
                 key={item.path}
@@ -261,6 +300,51 @@ const Navbar = () => {
       >
         <div className="px-4 pt-2 pb-6 space-y-1">
           {/* Standard Links */}
+          {mainNavItemsBeforeSchedule.map((item) => (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              className={({ isActive }) =>
+                `block px-4 py-3 rounded-lg text-base font-medium transition-all duration-200 border-l-2 ${isActive
+                  ? "border-blue-500 bg-blue-900/20 text-blue-400"
+                  : "border-transparent text-slate-300 hover:bg-white/5 hover:text-white"
+                }`
+              }
+            >
+              {item.name}
+            </NavLink>
+          ))}
+
+          <div className="space-y-1">
+            <button
+              onClick={() => setIsMobileScheduleOpen(!isMobileScheduleOpen)}
+              className="w-full flex items-center justify-between px-4 py-3 text-base font-medium text-slate-300 hover:bg-white/5 hover:text-white rounded-lg transition-colors"
+              aria-expanded={isMobileScheduleOpen}
+              aria-haspopup="true"
+            >
+              <span>Program Schedule</span>
+              <ChevronDown className={`h-5 w-5 transform transition-transform duration-200 ${isMobileScheduleOpen ? 'rotate-180 text-blue-400' : 'text-slate-500'}`} />
+            </button>
+            <div className={`overflow-hidden transition-all duration-300 ease-in-out ${isMobileScheduleOpen ? 'max-h-40 opacity-100' : 'max-h-0 opacity-0'}`}>
+              <div className="bg-black/20 rounded-lg py-2 mx-2 border border-white/5">
+                {scheduleDropdownItems.map((item) => (
+                  <NavLink
+                    key={item.path}
+                    to={item.path}
+                    className={({ isActive }) =>
+                      `block pl-5 pr-4 py-2.5 text-sm font-medium border-l-2 ml-3 ${isActive
+                        ? "border-blue-500 text-blue-400 bg-white/5"
+                        : "border-transparent text-slate-400 hover:text-white"
+                      }`
+                    }
+                  >
+                    {item.name}
+                  </NavLink>
+                ))}
+              </div>
+            </div>
+          </div>
+
           {mainNavItemsBeforeSubmission.map((item) => (
             <NavLink
               key={item.path}
